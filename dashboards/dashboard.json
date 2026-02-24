@@ -1,10 +1,10 @@
-﻿{
+{
   "name": "BioConnect Dashboard",
   "description": null,
   "permissions": "PUBLIC_READ_WRITE",
   "pages": [
     {
-      "guid": "NzQ4MjYxMXxWSVp8REFTSEJPQVJEfDQ2MzcyNzEy",
+      "guid": "REDACTED_PAGE_GUID_1",
       "name": "LabTrack",
       "description": null,
       "widgets": [
@@ -22,7 +22,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“Š Overview & Message Flow\n---"
+            "text": "# 📊 Overview & Message Flow\n---"
           }
         },
         {
@@ -45,7 +45,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Messages' WHERE logtype = 'labtrack' AND message LIKE '%MSH|%' SINCE today COMPARE WITH 1 day ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -78,7 +78,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) WHERE logtype = 'labtrack' AND message LIKE '%MSH|%' FACET CASES(WHERE message LIKE '%\tIN:%' AS 'Incoming', WHERE message LIKE '%\tOUT:%' AS 'Outgoing') SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -111,7 +111,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT percentage(count(*), WHERE message LIKE '%MSA|CA|%') as 'Success Rate' WHERE logtype = 'labtrack' AND message LIKE '%ACK^%' SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -163,7 +163,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(capture(message, r'.*\\|(?P<device>[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+)\\^.*')) as 'Active Devices' WHERE logtype = 'labtrack' SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -196,7 +196,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT filter(count(*), WHERE message LIKE '%\tIN:%') as 'Incoming', filter(count(*), WHERE message LIKE '%\tOUT:%') as 'Outgoing' WHERE logtype = 'labtrack' AND message LIKE '%MSH|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -232,7 +232,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) WHERE logtype = 'labtrack' AND message LIKE '%MSH|%' FACET CASES(WHERE message LIKE '%|ORU^R01|%' AS 'ORU (Results)', WHERE message LIKE '%|ACK^R01|%' AS 'ACK', WHERE message LIKE '%|ORM^O01|%' AS 'ORM (Order)') SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -256,7 +256,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ§ª Lab Results\n---"
+            "text": "# 🧪 Lab Results\n---"
           }
         },
         {
@@ -279,7 +279,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT capture(message, r'.*PID\\|\\d+\\|\\|(?P<pid>[^\\|]+)\\|.*') as 'Patient ID', capture(message, r'.*PV1\\|\\d+\\|\\|(?P<loc>[^\\^]+)\\^.*') as 'Location', capture(message, r'.*OBX\\|\\d+\\|NM\\|Na\\^Na\\^[^\\|]*\\|\\d+\\|(?P<na>[\\d.]+)\\|.*') as 'Na', capture(message, r'.*OBX\\|\\d+\\|NM\\|K\\^K\\^[^\\|]*\\|\\d+\\|(?P<k>[\\d.]+)\\|.*') as 'K', capture(message, r'.*OBX\\|\\d+\\|NM\\|Cl-\\^Cl-\\^[^\\|]*\\|\\d+\\|(?P<cl>[\\d.]+)\\|.*') as 'Cl-' WHERE logtype = 'labtrack' AND message LIKE '%ORU^R01%' AND message LIKE '%|Na^Na^|%' SINCE 24 hours ago LIMIT 50 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -309,7 +309,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) WHERE logtype = 'labtrack' AND message LIKE '%ORU^R01%' AND (message LIKE '%|H|||F|%' OR message LIKE '%|L|||F|%') FACET CASES(WHERE message LIKE '%|Na^Na^|%' AS 'Sodium', WHERE message LIKE '%|K^K^|%' AS 'Potassium', WHERE message LIKE '%|Cl-^Cl-^|%' AS 'Chloride', WHERE message LIKE '%|Ca++^Ca++^|%' AS 'Calcium', WHERE message LIKE '%|Mg++^Mg++^|%' AS 'Magnesium') SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -339,7 +339,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Tests' WHERE logtype = 'labtrack' AND message LIKE '%ORU^R01%' FACET capture(message, r'.*PV1\\|\\d+\\|\\|(?P<loc>[^\\^]+)\\^.*') SINCE 24 hours ago LIMIT 5 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -363,7 +363,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“ˆ Electrolyte Trends\n---"
+            "text": "# 📈 Electrolyte Trends\n---"
           }
         },
         {
@@ -400,7 +400,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*OBX\\|\\d+\\|NM\\|Na\\^Na\\^[^\\|]*\\|\\d+\\|(?P<na>[\\d.]+)\\|.*'))) as 'Na' WHERE logtype = 'labtrack' AND message LIKE '%|Na^Na^|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -456,7 +456,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*OBX\\|\\d+\\|NM\\|K\\^K\\^[^\\|]*\\|\\d+\\|(?P<k>[\\d.]+)\\|.*'))) as 'K' WHERE logtype = 'labtrack' AND message LIKE '%|K^K^|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -512,7 +512,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*OBX\\|\\d+\\|NM\\|Cl-\\^Cl-\\^[^\\|]*\\|\\d+\\|(?P<cl>[\\d.]+)\\|.*'))) as 'Cl-' WHERE logtype = 'labtrack' AND message LIKE '%|Cl-^Cl-^|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -548,7 +548,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ–¥ï¸ Device & Location\n---"
+            "text": "# 🖥️ Device & Location\n---"
           }
         },
         {
@@ -571,7 +571,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT latest(capture(message, r'.*\\|(?P<app>[^\\^]+)\\^[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+\\^(?P<model>[^\\|]+)\\|.*')) as 'Model', count(*) as 'Messages' WHERE logtype = 'labtrack' AND message LIKE '%MSH|%' AND message LIKE '%\tOUT:%' FACET capture(message, r'.*\\|(?P<device>[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+-[0-9]+)\\^.*') as 'Device ID' SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -601,7 +601,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Tests' WHERE logtype = 'labtrack' AND message LIKE '%ORU^R01%' AND message LIKE '%PV1|%' FACET capture(message, r'.*PV1\\|[^\\^]*\\^[^\\^]*\\^[^\\^]*\\^(?P<facility>[^\\^]+)\\^.*') SINCE 24 hours ago LIMIT 5 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -625,7 +625,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“¡ ACK Monitoring\n---"
+            "text": "# 📡 ACK Monitoring\n---"
           }
         },
         {
@@ -648,7 +648,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT capture(message, r'.*MSA\\|(?P<code>\\w+)\\|.*') as 'ACK Code', capture(message, r'.*MSA\\|\\w+\\|(?P<cid>[^\\r\\n]+).*') as 'Control ID', timestamp WHERE logtype = 'labtrack' AND message LIKE '%ACK^%' AND message LIKE '%MSA|%' SINCE 1 hour ago LIMIT 50 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -681,7 +681,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) WHERE logtype = 'labtrack' AND message LIKE '%ACK^%' AND message LIKE '%MSA|%' FACET CASES(WHERE message LIKE '%MSA|CA|%' AS 'Accept (CA)', WHERE message LIKE '%MSA|CE|%' AS 'Error (CE)', WHERE message LIKE '%MSA|CR|%' AS 'Reject (CR)') SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -705,7 +705,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“ Raw Message Log\n---"
+            "text": "# 📝 Raw Message Log\n---"
           }
         },
         {
@@ -725,7 +725,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT message WHERE logtype = 'labtrack' SINCE 30 minutes ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -735,7 +735,7 @@
       ]
     },
     {
-      "guid": "NzQ4MjYxMXxWSVp8REFTSEJPQVJEfDQ2MzcyNzEz",
+      "guid": "REDACTED_PAGE_GUID_2",
       "name": "Novanet",
       "description": "POCT1 Lab Results & Device Monitoring Dashboard",
       "widgets": [
@@ -753,7 +753,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ§ª Lab Results Overview\n---"
+            "text": "# 🧪 Lab Results Overview\n---"
           }
         },
         {
@@ -776,7 +776,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Patient Tests' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%<SVC.role_cd V=\"OBS\"%' SINCE today COMPARE WITH 1 day ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -806,7 +806,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'QC Tests' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%<SVC.role_cd V=\"LQC\"%' SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -836,7 +836,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT percentage(count(*), WHERE message LIKE '%<ACK.type_cd V=\"AA\"%') as 'Success Rate' WHERE logtype = 'novanet' AND message LIKE '%<ACK.R%' SINCE 1 hour ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -883,7 +883,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(capture(message, r'.*<DEV\\.device_id V=\"(?P<id>[^\"]+)\".*')) as 'Active Devices' WHERE logtype = 'novanet' AND message LIKE '%<HEL.R%' SINCE 1 hour ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -916,7 +916,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT filter(count(*), WHERE message LIKE '%<SVC.role_cd V=\"OBS\"%') as 'Patient Tests', filter(count(*), WHERE message LIKE '%<SVC.role_cd V=\"LQC\"%') as 'QC Tests' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -949,7 +949,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Tests' WHERE logtype = 'novanet' FACET capture(message, r'.*<DEV\\.device_name V=\"(?P<name>[^\"]+)\".*') SINCE 24 hours ago LIMIT 5 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -973,7 +973,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ–¥ï¸ Device Performance\n---"
+            "text": "# 🖥️ Device Performance\n---"
           }
         },
         {
@@ -996,7 +996,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT latest(capture(message, r'.*<DEV\\.device_name V=\"(?P<name>[^\"]+)\".*')) as 'Device Name', latest(capture(message, r'.*<DEV\\.model_id V=\"(?P<model>[^\"]+)\".*')) as 'Model', count(*) as 'Messages' WHERE logtype = 'novanet' AND message LIKE '%<HEL.R%' FACET capture(message, r'.*<DEV\\.device_id V=\"(?P<id>[^\"]+)\".*') as 'Device ID' SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1029,7 +1029,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) as 'Messages' WHERE logtype = 'novanet' AND message LIKE '%<HEL.R%' FACET capture(message, r'.*<DEV\\.device_name V=\"(?P<name>[^\"]+)\".*') SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1056,7 +1056,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“Š Electrolyte Trends\n---"
+            "text": "# 📊 Electrolyte Trends\n---"
           }
         },
         {
@@ -1093,7 +1093,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*<OBS\\.observation_id V=\"Na\" /><OBS\\.value V=\"(?P<v>[^\"]+)\".*'))) as 'Na' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%observation_id V=\"Na\"%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1149,7 +1149,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*<OBS\\.observation_id V=\"K\" /><OBS\\.value V=\"(?P<v>[^\"]+)\".*'))) as 'K' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%observation_id V=\"K\"%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1205,7 +1205,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*<OBS\\.observation_id V=\"Cl-\" /><OBS\\.value V=\"(?P<v>[^\"]+)\".*'))) as 'Cl-' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%observation_id V=\"Cl-\"%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1241,7 +1241,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# âœ… Quality Control\n---"
+            "text": "# ✅ Quality Control\n---"
           }
         },
         {
@@ -1264,7 +1264,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT capture(message, r'.*<SVC\\.observation_dttm V=\"(?P<dt>[^\"]+)\".*') as 'Observation Time', capture(message, r'.*<CTC\\.name V=\"(?P<name>[^\"]+)\".*') as 'QC Name', capture(message, r'.*<CTC\\.lot_number V=\"(?P<lot>[^\"]+)\".*') as 'Lot Number', capture(message, r'.*<CTC\\.level_cd V=\"(?P<level>[^\"]+)\".*') as 'Level' WHERE logtype = 'novanet' AND message LIKE '%<OBS.R%' AND message LIKE '%<SVC.role_cd V=\"LQC\"%' SINCE 24 hours ago LIMIT 50 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1288,7 +1288,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“¡ ACK Monitoring\n---"
+            "text": "# 📡 ACK Monitoring\n---"
           }
         },
         {
@@ -1311,7 +1311,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT capture(message, r'.*<ACK\\.type_cd V=\"(?P<type>[^\"]+)\".*') as 'ACK Type', capture(message, r'.*<ACK\\.ack_control_id V=\"(?P<cid>[^\"]+)\".*') as 'Control ID', timestamp WHERE logtype = 'novanet' AND message LIKE '%<ACK.R%' SINCE 1 hour ago LIMIT 50 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1344,7 +1344,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT count(*) WHERE logtype = 'novanet' AND message LIKE '%<ACK.R%' FACET CASES(WHERE message LIKE '%<ACK.type_cd V=\"AA\"%' AS 'Accept (AA)', WHERE message LIKE '%<ACK.type_cd V=\"AE\"%' AS 'Error (AE)', WHERE message LIKE '%<ACK.type_cd V=\"AR\"%' AS 'Reject (AR)') SINCE 24 hours ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1368,7 +1368,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“ Raw Message Log\n---"
+            "text": "# 📝 Raw Message Log\n---"
           }
         },
         {
@@ -1388,7 +1388,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT message WHERE logtype = 'novanet' SINCE 30 minutes ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1398,7 +1398,7 @@
       ]
     },
     {
-      "guid": "NzQ4MjYxMXxWSVp8REFTSEJPQVJEfDQ2MzcyNzE0",
+      "guid": "REDACTED_PAGE_GUID_3",
       "name": "PHOX",
       "description": null,
       "widgets": [
@@ -1416,7 +1416,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ©¸ PHOX Blood Gas Analyzer - Overview\n---"
+            "text": "# 🩸 PHOX Blood Gas Analyzer - Overview\n---"
           }
         },
         {
@@ -1439,7 +1439,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) as 'Messages' WHERE logtype = 'phox' SINCE today COMPARE WITH 1 day ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1469,7 +1469,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) as 'Tests' WHERE logtype = 'phox' AND message LIKE '%O|%' AND message LIKE '%Arterial%' SINCE today COMPARE WITH 1 day ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1499,7 +1499,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) as 'QC Tests' WHERE logtype = 'phox' AND message LIKE '%O|%' AND message LIKE '%Cal%' SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1532,7 +1532,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT percentage(uniqueCount(message), WHERE message LIKE '%<ACK>%') as 'ACK Rate' WHERE logtype = 'phox' AND message LIKE '%OUT:%' SINCE 1 hour ago WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1584,7 +1584,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) as 'Messages' WHERE logtype = 'phox' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1617,7 +1617,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) WHERE logtype = 'phox' FACET CASES(WHERE message LIKE '%IN:%' AS 'Incoming', WHERE message LIKE '%OUT:%' AS 'Outgoing') SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1647,7 +1647,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT uniqueCount(message) as 'Results' WHERE logtype = 'phox' AND message LIKE '%R|%' AND (message LIKE '%|H||F|%' OR message LIKE '%|L||F|%') FACET CASES(WHERE message LIKE '%|H||F|%' as 'High', WHERE message LIKE '%|L||F|%' as 'Low') SINCE today WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1671,7 +1671,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“ˆ Blood Gas Trends\n---"
+            "text": "# 📈 Blood Gas Trends\n---"
           }
         },
         {
@@ -1708,7 +1708,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^pH\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'pH' WHERE logtype = 'phox' AND message LIKE '%^^^pH^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1764,7 +1764,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^PCO2\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'PCO2' WHERE logtype = 'phox' AND message LIKE '%^^^PCO2^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1820,7 +1820,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^PO2\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'PO2' WHERE logtype = 'phox' AND message LIKE '%^^^PO2^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1876,7 +1876,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^Hb\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'Hb (g/dL)' WHERE logtype = 'phox' AND message LIKE '%^^^Hb^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1932,7 +1932,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^Hct\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'Hct (%)' WHERE logtype = 'phox' AND message LIKE '%^^^Hct^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -1988,7 +1988,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT average(numeric(capture(message, r'.*R\\|\\d+\\|\\^\\^\\^SO2%\\^M\\|(?P<v>[0-9.]+)\\|.*'))) as 'SO2 (%)' WHERE logtype = 'phox' AND message LIKE '%^^^SO2%^M|%' SINCE 24 hours ago TIMESERIES 1 hour WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -2024,7 +2024,7 @@
             "id": "viz.markdown"
           },
           "rawConfiguration": {
-            "text": "# ðŸ“‹ Message Log\n---"
+            "text": "# 📋 Message Log\n---"
           }
         },
         {
@@ -2044,7 +2044,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT earliest(timestamp) as 'Time' WHERE logtype = 'phox' AND message LIKE '%R|%' AND message LIKE '%IN:%' FACET message SINCE 1 day ago LIMIT 100 WITH TIMEZONE 'Asia/Jakarta'"
               }
@@ -2068,7 +2068,7 @@
             "nrqlQueries": [
               {
                 "accountIds": [
-                  7482611
+                  YOUR_ACCOUNT_ID
                 ],
                 "query": "FROM Log SELECT earliest(timestamp) as 'Time' WHERE logtype = 'phox' FACET message SINCE 1 day ago LIMIT 100 WITH TIMEZONE 'Asia/Jakarta'"
               }
